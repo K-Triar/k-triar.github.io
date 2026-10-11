@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>乗換案内 - REWIS</title>
+    <meta name="description" content="出発駅と到着駅から最適な経路を検索できます。所要時間優先やバランス、乗換回数優先など、複数の検索モードが利用可能。">
+    <link rel="canonical" href="https://k-triar.github.io/rewis/transfer/">
+    <meta property="og:title" content="乗換案内 - REWIS">
+    <meta property="og:description" content="出発駅と到着駅から最適な経路を検索できます。所要時間優先やバランス、乗換回数優先など、複数の検索モードが利用可能。">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://k-triar.github.io/rewis/transfer/">
+    <meta property="og:site_name" content="REWIS">
+    <meta property="og:image" content="https://k-triar.github.io/rewis/assets/img/kt_luli_logo_512.png">
+    <meta name="twitter:card" content="summary">
+    <meta name="theme-color" content="#003366">
+    <link rel="icon" href="../favicon.ico" type="image/x-icon">
+    <link rel="manifest" href="../manifest.json">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@100..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../assets/design-system/tokens.css">
+    <link rel="stylesheet" href="../assets/design-system/layout.css">
+    <link rel="stylesheet" href="../assets/design-system/components.css">
+    <link rel="stylesheet" href="../assets/css/transfer-page.css">
+</head>
+<body>
+    <header class="page-header">
+        <div class="page-header__content">
+            <div class="page-header__brand">
+                <a class="page-header__home" href="../"><img src="../assets/icons/rewis_logo_w.svg" alt="REWIS ホーム" class="page-header__logo"></a>
+                <h1 class="page-header__title">| 乗換案内</h1>
+            </div>
+
+            <!-- Help button (右側) -->
+            <button id="help-button" class="btn btn-plain" aria-label="使い方ヘルプ" title="使い方">
+                <img src="../assets/icons/help.svg" alt="help">
+            </button>
+        </div>
+    </header>
+
+    <div class="page-container">
+
+        <div class="page-columns">
+
+        <main class="page-main surface">
+            <section id="search-section">
+                <!-- 検索モード切替（所要時間優先 / バランス / 乗換回数優先） -->
+                <div class="page-mode-toggle">
+                    <div class="page-mode-toggle-label">モード：</div>
+                    <div class="segmented" id="search-mode-toggle" role="tablist" aria-label="検索モード">
+                        <button type="button" class="segmented-btn" data-mode="time" aria-pressed="false">所要時間優先</button>
+                        <button type="button" class="segmented-btn is-selected" data-mode="balance" aria-pressed="true">バランス</button>
+                        <button type="button" class="segmented-btn" data-mode="transfer" aria-pressed="false">乗換回数優先</button>
+                    </div>
+                </div>
+
+                <!-- 発着・経由駅の入力群（page-mode-toggleとは独立して縦方向中央に配置） -->
+                <div class="search-fields">
+                    <!-- 出発駅 -->
+                    <div class="station-input-row">
+                        <div class="badge badge-square">発</div>
+                        <div class="field input-wrapper">
+                            <input
+                                type="text"
+                                id="departure"
+                                class="field-input"
+                                placeholder="出発駅"
+                                autocomplete="off"
+                            >
+                            <div class="field-suggestions" id="departure-suggestions"></div>
+                        </div>
+                        <div class="station-suffix">から</div>
+                    </div>
+
+                    <!-- 経由駅（動的に追加） -->
+                    <div class="via-stations" id="via-stations">
+                        <!-- 経由駅は動的に追加 -->
+                    </div>
+
+
+                    <!-- 経由追加と入替を同一行に配置 -->
+                    <div class="via-swap-row">
+                        <button type="button" class="btn btn-neutral-pill" id="add-via">
+                            ＋ 経由
+                        </button>
+
+                        <div class="swap-button-container">
+                            <button type="button" class="btn btn-icon-circle btn-icon-circle--outline" id="swap-stations" title="出発駅と到着駅を入れ替え">
+                                ⇅
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- 到着駅 -->
+                    <div class="station-input-row">
+                        <div class="badge badge-square">着</div>
+                        <div class="field input-wrapper">
+                            <input
+                                type="text"
+                                id="arrival"
+                                class="field-input"
+                                placeholder="到着駅"
+                                autocomplete="off"
+                            >
+                            <div class="field-suggestions" id="arrival-suggestions"></div>
+                        </div>
+                        <div class="station-suffix">まで</div>
+                    </div>
+
+                    <!-- 検索ボタン -->
+                    <div class="search-button-row">
+                        <button type="button" class="btn btn-primary" id="search-button">
+                            GO!
+                        </button>
+                    </div>
+                </div>
+
+                <div class="filter-panel">
+                    <div class="filter-icons-row">
+                        <!-- KT-only toggle -->
+                        <label class="filter-toggle">
+                            <input type="checkbox" id="own-company-only">
+                            <div class="filter-toggle-item">
+                                <div class="filter-toggle-top-label">KT線のみ</div>
+                                <div class="filter-toggle-icon filter-toggle-icon--kt" role="img" aria-label="KT線のみ"></div>
+                                <div class="filter-toggle-caption">
+                                    <span class="status-on">オン</span>
+                                    <span class="status-off">オフ</span>
+                                </div>
+                            </div>
+                        </label>
+
+                        <!-- Train type - TrainCarts -->
+                        <label class="filter-toggle">
+                            <input type="checkbox" id="type-tc" checked>
+                            <div class="filter-toggle-item">
+                                <div class="filter-toggle-top-label">列車種別</div>
+                                <div class="filter-toggle-icon filter-toggle-icon--tc" role="img" aria-label="TrainCarts"></div>
+                                <div class="filter-toggle-caption">TrainCarts</div>
+                            </div>
+                        </label>
+
+                        <!-- Train type - 新幹線 -->
+                        <label class="filter-toggle">
+                            <input type="checkbox" id="type-sx" checked>
+                            <div class="filter-toggle-item">
+                                <div class="filter-toggle-icon filter-toggle-icon--sx" role="img" aria-label="新幹線"></div>
+                                <div class="filter-toggle-caption">新幹線</div>
+                            </div>
+                        </label>
+
+                        <!-- Train type - トロッコ -->
+                        <label class="filter-toggle">
+                            <input type="checkbox" id="type-mc" checked>
+                            <div class="filter-toggle-item">
+                                <div class="filter-toggle-icon filter-toggle-icon--mc" role="img" aria-label="トロッコ"></div>
+                                <div class="filter-toggle-caption">トロッコ</div>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+            </section>
+
+            <section class="results-section" id="results-section" style="display: none;">
+                <h2>検索結果</h2>
+                <div class="results-info">
+                    <span id="results-count"></span>
+                </div>
+                <div class="results-container" id="results-container">
+                    <!-- 検索結果は動的に追加 -->
+                </div>
+            </section>
+
+            <section class="notice-section" id="error-section" style="display: none;">
+                <div class="notice" id="error-message"></div>
+            </section>
+
+            <section class="loading-section" id="loading-section" style="display: none;">
+                <div class="spinner"></div>
+                <p>経路を検索中...</p>
+            </section>
+        </main>
+
+        <aside class="page-sidebar surface" id="sidebar" aria-label="メインメニュー">
+            <nav>
+                <ul class="side-nav-list">
+                    <li class="side-nav-item">
+                        <a class="side-nav-link" href="../">
+                            <span class="icon icon-home" aria-hidden="true"></span>
+                            <span>ホーム</span>
+                        </a>
+                    </li>
+                    <li class="side-nav-item is-active">
+                        <a class="side-nav-link is-current-page" href="../transfer/" aria-current="page">
+                            <span class="icon icon-walking" aria-hidden="true"></span>
+                            <span>乗換案内</span>
+                        </a>
+                    </li>
+                    <li class="side-nav-item">
+                        <a class="side-nav-link" href="../operation/">
+                            <span class="icon icon-train" aria-hidden="true"></span>
+                            <span>路線・運行情報</span>
+                        </a>
+                    </li>
+                </ul>
+
+                <hr class="side-nav-divider">
+
+                <ul class="side-nav-list">
+                    <li class="side-nav-item small">
+                        <a class="side-nav-link" href="../about/">
+                            <span class="icon icon-info" aria-hidden="true"></span>
+                            <span>REWISについて</span>
+                        </a>
+                    </li>
+                    <li class="side-nav-item small">
+                        <a class="side-nav-link" href="../editor.html">
+                            <span class="icon icon-business" aria-hidden="true"></span>
+                            <span>事業者向けページ</span>
+                        </a>
+                    </li>
+                    <li class="side-nav-item small">
+                        <a class="side-nav-link" href="../information/">
+                            <span class="icon icon-news" aria-hidden="true"></span>
+                            <span>お知らせ</span>
+                        </a>
+                    </li>
+                    <li class="side-nav-item small">
+                        <a class="side-nav-link" href="https://k-triar.github.io/">
+                            <span class="icon icon-corporate" aria-hidden="true"></span>
+                            <span>Kトライア瑠璃公式サイト</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </aside>
+
+        </div>
+    </div>
+
+    <!-- Mobile bottom navigation (visible <=768px) -->
+    <nav class="mobile-bottom-nav" id="mobile-bottom-nav" aria-label="下部ナビゲーション">
+        <a class="mb-item" href="../">
+            <span class="mb-icon icon-home" aria-hidden="true"></span>
+            <span class="mb-label">ホーム</span>
+        </a>
+        <a class="mb-item is-active is-current-page" href="../transfer/" aria-current="page">
+            <span class="mb-icon icon-walking" aria-hidden="true"></span>
+            <span class="mb-label">乗換</span>
+        </a>
+        <a class="mb-item" href="../operation/">
+            <span class="mb-icon icon-train" aria-hidden="true"></span>
+            <span class="mb-label">路線</span>
+        </a>
+        <button class="mb-item mb-menu" id="mb-menu-btn" aria-expanded="false" aria-controls="bottom-sheet">
+            <span class="mb-icon icon-menu" aria-hidden="true"></span>
+            <span class="mb-label">メニュー</span>
+        </button>
+    </nav>
+
+    <!-- Bottom sheet that appears when mobile menu clicked -->
+    <div class="sheet-backdrop" id="sheet-backdrop" aria-hidden="true"></div>
+    <div class="bottom-sheet" id="bottom-sheet" role="dialog" aria-hidden="true">
+        <div class="bottom-sheet-content">
+            <a class="sheet-item" href="../about/">REWISについて</a>
+            <a class="sheet-item" href="../editor.html">事業者向けページ</a>
+            <a class="sheet-item" href="../information/">お知らせ</a>
+            <a class="sheet-item" href="https://k-triar.github.io/">Kトライア瑠璃公式サイト</a>
+            <button type="button" class="sheet-item sheet-item--install" id="sheet-install" hidden>ホーム画面に追加</button>
+            <button class="sheet-close" id="sheet-close">閉じる</button>
+        </div>
+    </div>
+
+    <footer class="page-footer">
+        <div class="page-footer__content">
+            <p>© 2025- REWIS by K-Triar Luli Transport</p>
+            <a class="page-footer__home" href="https://k-triar.github.io/"><img src="../assets/icons/kt_luli_logo.svg" alt="Kトライア瑠璃公式サイト" class="page-footer__logo"></a>
+        </div>
+    </footer>
+
+    <!-- Help modal -->
+    <div class="modal-overlay" id="help-modal" style="display: none;">
+        <div class="modal">
+            <h3>使い方</h3>
+            <p>このアプリでは、出発駅と到着駅を入力して「GO!」を押すと、候補の経路が表示されます。経由駅は「＋ 経由」で追加できます。フィルターで列車種別やKT線のみ表示する設定が可能です。</p>
+            <ul>
+                <li>出発駅・到着駅: 駅名を入力すると候補が表示されます。</li>
+                <li>経由駅: 「＋ 経由」で追加。不要になったら右端のボタンで削除。</li>
+                <li>入れ替え: ⇅ ボタンで発着を入れ替えられます。</li>
+                <li>検索: 「GO!」を押して経路を表示します。</li>
+            </ul>
+            <div class="modal-actions">
+                <button id="close-help" class="btn btn-outline-pill">閉じる</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="../assets/js/rewis_public_config.js"></script>
+    <script type="module" src="../src/pages/transfer.js"></script>
+    <script>
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('/rewis/service-worker.js', { scope: '/rewis/' })
+                .then((registration) => {
+                    console.log('Service Worker 登録成功:', registration);
+                })
+                .catch((error) => {
+                    console.error('Service Worker 登録失敗:', error);
+                });
+        }
+    </script>
+</body>
+</html>

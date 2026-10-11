@@ -1,0 +1,22 @@
+# Cloudflare Worker の秘密情報（本物のユーザーID・パスワードハッシュ・ソルト）
+.dev.vars
+.dev.vars.*
+!.dev.vars.example
+
+# Wrangler のローカル状態・キャッシュ（アカウント情報を含む）
+.wrangler/
+
+# 依存パッケージ
+node_modules/
+
+# 計画ドキュメント（ローカル専用）
+docs/
+
+# 開発用ツールの出力
+tools/out/
+
+# アーカイブ（v1移行専用の開発ツール archive/v1-tools/ など。git管理対象外）
+archive/
+
+primer-primitives-design-system/
+design-lab/
