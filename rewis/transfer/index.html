@@ -3,311 +3,113 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>乗換案内 - REWIS</title>
-    <meta name="description" content="出発駅と到着駅から最適な経路を検索できます。所要時間優先やバランス、乗換回数優先など、複数の検索モードが利用可能。">
-    <link rel="canonical" href="https://k-triar.github.io/rewis/transfer/">
-    <meta property="og:title" content="乗換案内 - REWIS">
-    <meta property="og:description" content="出発駅と到着駅から最適な経路を検索できます。所要時間優先やバランス、乗換回数優先など、複数の検索モードが利用可能。">
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://k-triar.github.io/rewis/transfer/">
-    <meta property="og:site_name" content="REWIS">
-    <meta property="og:image" content="https://k-triar.github.io/rewis/assets/img/kt_luli_logo_512.png">
-    <meta name="twitter:card" content="summary">
+    <title>REWIS は移転しました</title>
+    <meta name="description" content="REWIS（Kトライア全世界鉄道情報システム）は https://rewis.kt.56dri.ch に移転しました。">
+    <meta name="robots" content="noindex">
+    <link rel="canonical" href="https://rewis.kt.56dri.ch/">
+    <link rel="icon" href="https://rewis.kt.56dri.ch/favicon.ico">
     <meta name="theme-color" content="#003366">
-    <link rel="icon" href="../favicon.ico" type="image/x-icon">
-    <link rel="manifest" href="../manifest.json">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@100..900&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="../assets/design-system/tokens.css">
-    <link rel="stylesheet" href="../assets/design-system/layout.css">
-    <link rel="stylesheet" href="../assets/design-system/components.css">
-    <link rel="stylesheet" href="../assets/css/transfer-page.css">
+    <noscript><meta http-equiv="refresh" content="5; url=https://rewis.kt.56dri.ch/"></noscript>
+    <style>
+        :root { color-scheme: light dark; --accent: #005aa3; --muted: #57606a; --line: #d0d7de; --bg: #ffffff; --fg: #1f2328; --note: #f6f8fa; }
+        @media (prefers-color-scheme: dark) { :root { --accent: #6cb6ff; --muted: #9198a1; --line: #3d444d; --bg: #0d1117; --fg: #e6edf3; --note: #151b23; } }
+        * { box-sizing: border-box; }
+        body { margin: 0; background: var(--bg); color: var(--fg); font-family: system-ui, -apple-system, "Hiragino Sans", "Noto Sans JP", sans-serif; line-height: 1.7; }
+        main { max-width: 40rem; margin: 0 auto; padding: 3rem 1.25rem 4rem; }
+        h1 { font-size: 1.6rem; line-height: 1.4; margin: 0 0 1rem; }
+        .newUrl { display: block; margin: 1.25rem 0; padding: 1rem 1.25rem; border: 2px solid var(--accent); border-radius: 8px; font-size: 1.2rem; font-weight: 700; color: var(--accent); text-decoration: none; word-break: break-all; }
+        .newUrl:hover, .newUrl:focus-visible { background: var(--note); }
+        .status { color: var(--muted); }
+        .actions { display: flex; flex-wrap: wrap; gap: .75rem; margin: 1rem 0 2rem; }
+        button { font: inherit; padding: .5rem 1rem; border-radius: 6px; border: 1px solid var(--line); background: var(--note); color: var(--fg); cursor: pointer; }
+        button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+        @media (prefers-color-scheme: dark) { button.primary { color: #0d1117; } }
+        h2 { font-size: 1.1rem; margin: 2rem 0 .5rem; padding-top: 1.5rem; border-top: 1px solid var(--line); }
+        ul { padding-left: 1.25rem; }
+        footer { margin-top: 3rem; color: var(--muted); font-size: .875rem; }
+    </style>
 </head>
 <body>
-    <header class="page-header">
-        <div class="page-header__content">
-            <div class="page-header__brand">
-                <a class="page-header__home" href="../"><img src="../assets/icons/rewis_logo_w.svg" alt="REWIS ホーム" class="page-header__logo"></a>
-                <h1 class="page-header__title">| 乗換案内</h1>
-            </div>
-
-            <!-- Help button (右側) -->
-            <button id="help-button" class="btn btn-plain" aria-label="使い方ヘルプ" title="使い方">
-                <img src="../assets/icons/help.svg" alt="help">
-            </button>
+    <main>
+        <h1>REWIS は新しいアドレスに移転しました</h1>
+        <p>REWIS（Kトライア全世界鉄道情報システム）は、次のアドレスでご利用いただけます。</p>
+        <a class="newUrl" id="target" href="https://rewis.kt.56dri.ch/">https://rewis.kt.56dri.ch/</a>
+        <p class="status" id="status" aria-live="polite">5 秒後に新しいアドレスの同じページへ移動します。</p>
+        <div class="actions">
+            <button type="button" class="primary" id="go">今すぐ移動する</button>
+            <button type="button" id="stay">ここにとどまる</button>
         </div>
-    </header>
 
-    <div class="page-container">
+        <h2>ブックマークを更新してください</h2>
+        <p>このアドレス（k-triar.github.io/rewis）は、しばらくのあいだ新しいアドレスへ転送しますが、いずれ転送をやめます。ブックマークやリンクは、新しいアドレスに付け替えてください。</p>
 
-        <div class="page-columns">
+        <h2>アプリとして追加している方へ</h2>
+        <ul>
+            <li>ホーム画面やデスクトップに追加した REWIS は、旧アドレスのものです。いったん削除し、新しいアドレスを開いてから、もう一度追加してください。</li>
+            <li>この端末に残っていたログインの状態や表示の設定は、新しいアドレスへ引き継げません。</li>
+            <li>駅・路線・運行情報などのデータはサーバーに保存されているので、移転で消えることはありません。</li>
+        </ul>
 
-        <main class="page-main surface">
-            <section id="search-section">
-                <!-- 検索モード切替（所要時間優先 / バランス / 乗換回数優先） -->
-                <div class="page-mode-toggle">
-                    <div class="page-mode-toggle-label">モード：</div>
-                    <div class="segmented" id="search-mode-toggle" role="tablist" aria-label="検索モード">
-                        <button type="button" class="segmented-btn" data-mode="time" aria-pressed="false">所要時間優先</button>
-                        <button type="button" class="segmented-btn is-selected" data-mode="balance" aria-pressed="true">バランス</button>
-                        <button type="button" class="segmented-btn" data-mode="transfer" aria-pressed="false">乗換回数優先</button>
-                    </div>
-                </div>
+        <h2>事業者の方へ</h2>
+        <p>エディタは新しいアドレスの<a href="https://rewis.kt.56dri.ch/editor/">事業者向けページ</a>から、今のアカウントでそのままログインできます。</p>
 
-                <!-- 発着・経由駅の入力群（page-mode-toggleとは独立して縦方向中央に配置） -->
-                <div class="search-fields">
-                    <!-- 出発駅 -->
-                    <div class="station-input-row">
-                        <div class="badge badge-square">発</div>
-                        <div class="field input-wrapper">
-                            <input
-                                type="text"
-                                id="departure"
-                                class="field-input"
-                                placeholder="出発駅"
-                                autocomplete="off"
-                            >
-                            <div class="field-suggestions" id="departure-suggestions"></div>
-                        </div>
-                        <div class="station-suffix">から</div>
-                    </div>
-
-                    <!-- 経由駅（動的に追加） -->
-                    <div class="via-stations" id="via-stations">
-                        <!-- 経由駅は動的に追加 -->
-                    </div>
-
-
-                    <!-- 経由追加と入替を同一行に配置 -->
-                    <div class="via-swap-row">
-                        <button type="button" class="btn btn-neutral-pill" id="add-via">
-                            ＋ 経由
-                        </button>
-
-                        <div class="swap-button-container">
-                            <button type="button" class="btn btn-icon-circle btn-icon-circle--outline" id="swap-stations" title="出発駅と到着駅を入れ替え">
-                                ⇅
-                            </button>
-                        </div>
-                    </div>
-
-                    <!-- 到着駅 -->
-                    <div class="station-input-row">
-                        <div class="badge badge-square">着</div>
-                        <div class="field input-wrapper">
-                            <input
-                                type="text"
-                                id="arrival"
-                                class="field-input"
-                                placeholder="到着駅"
-                                autocomplete="off"
-                            >
-                            <div class="field-suggestions" id="arrival-suggestions"></div>
-                        </div>
-                        <div class="station-suffix">まで</div>
-                    </div>
-
-                    <!-- 検索ボタン -->
-                    <div class="search-button-row">
-                        <button type="button" class="btn btn-primary" id="search-button">
-                            GO!
-                        </button>
-                    </div>
-                </div>
-
-                <div class="filter-panel">
-                    <div class="filter-icons-row">
-                        <!-- KT-only toggle -->
-                        <label class="filter-toggle">
-                            <input type="checkbox" id="own-company-only">
-                            <div class="filter-toggle-item">
-                                <div class="filter-toggle-top-label">KT線のみ</div>
-                                <div class="filter-toggle-icon filter-toggle-icon--kt" role="img" aria-label="KT線のみ"></div>
-                                <div class="filter-toggle-caption">
-                                    <span class="status-on">オン</span>
-                                    <span class="status-off">オフ</span>
-                                </div>
-                            </div>
-                        </label>
-
-                        <!-- Train type - TrainCarts -->
-                        <label class="filter-toggle">
-                            <input type="checkbox" id="type-tc" checked>
-                            <div class="filter-toggle-item">
-                                <div class="filter-toggle-top-label">列車種別</div>
-                                <div class="filter-toggle-icon filter-toggle-icon--tc" role="img" aria-label="TrainCarts"></div>
-                                <div class="filter-toggle-caption">TrainCarts</div>
-                            </div>
-                        </label>
-
-                        <!-- Train type - 新幹線 -->
-                        <label class="filter-toggle">
-                            <input type="checkbox" id="type-sx" checked>
-                            <div class="filter-toggle-item">
-                                <div class="filter-toggle-icon filter-toggle-icon--sx" role="img" aria-label="新幹線"></div>
-                                <div class="filter-toggle-caption">新幹線</div>
-                            </div>
-                        </label>
-
-                        <!-- Train type - トロッコ -->
-                        <label class="filter-toggle">
-                            <input type="checkbox" id="type-mc" checked>
-                            <div class="filter-toggle-item">
-                                <div class="filter-toggle-icon filter-toggle-icon--mc" role="img" aria-label="トロッコ"></div>
-                                <div class="filter-toggle-caption">トロッコ</div>
-                            </div>
-                        </label>
-                    </div>
-                </div>
-            </section>
-
-            <section class="results-section" id="results-section" style="display: none;">
-                <h2>検索結果</h2>
-                <div class="results-info">
-                    <span id="results-count"></span>
-                </div>
-                <div class="results-container" id="results-container">
-                    <!-- 検索結果は動的に追加 -->
-                </div>
-            </section>
-
-            <section class="notice-section" id="error-section" style="display: none;">
-                <div class="notice" id="error-message"></div>
-            </section>
-
-            <section class="loading-section" id="loading-section" style="display: none;">
-                <div class="spinner"></div>
-                <p>経路を検索中...</p>
-            </section>
-        </main>
-
-        <aside class="page-sidebar surface" id="sidebar" aria-label="メインメニュー">
-            <nav>
-                <ul class="side-nav-list">
-                    <li class="side-nav-item">
-                        <a class="side-nav-link" href="../">
-                            <span class="icon icon-home" aria-hidden="true"></span>
-                            <span>ホーム</span>
-                        </a>
-                    </li>
-                    <li class="side-nav-item is-active">
-                        <a class="side-nav-link is-current-page" href="../transfer/" aria-current="page">
-                            <span class="icon icon-walking" aria-hidden="true"></span>
-                            <span>乗換案内</span>
-                        </a>
-                    </li>
-                    <li class="side-nav-item">
-                        <a class="side-nav-link" href="../operation/">
-                            <span class="icon icon-train" aria-hidden="true"></span>
-                            <span>路線・運行情報</span>
-                        </a>
-                    </li>
-                </ul>
-
-                <hr class="side-nav-divider">
-
-                <ul class="side-nav-list">
-                    <li class="side-nav-item small">
-                        <a class="side-nav-link" href="../about/">
-                            <span class="icon icon-info" aria-hidden="true"></span>
-                            <span>REWISについて</span>
-                        </a>
-                    </li>
-                    <li class="side-nav-item small">
-                        <a class="side-nav-link" href="../editor.html">
-                            <span class="icon icon-business" aria-hidden="true"></span>
-                            <span>事業者向けページ</span>
-                        </a>
-                    </li>
-                    <li class="side-nav-item small">
-                        <a class="side-nav-link" href="../information/">
-                            <span class="icon icon-news" aria-hidden="true"></span>
-                            <span>お知らせ</span>
-                        </a>
-                    </li>
-                    <li class="side-nav-item small">
-                        <a class="side-nav-link" href="https://k-triar.github.io/">
-                            <span class="icon icon-corporate" aria-hidden="true"></span>
-                            <span>Kトライア瑠璃公式サイト</span>
-                        </a>
-                    </li>
-                </ul>
-            </nav>
-        </aside>
-
-        </div>
-    </div>
-
-    <!-- Mobile bottom navigation (visible <=768px) -->
-    <nav class="mobile-bottom-nav" id="mobile-bottom-nav" aria-label="下部ナビゲーション">
-        <a class="mb-item" href="../">
-            <span class="mb-icon icon-home" aria-hidden="true"></span>
-            <span class="mb-label">ホーム</span>
-        </a>
-        <a class="mb-item is-active is-current-page" href="../transfer/" aria-current="page">
-            <span class="mb-icon icon-walking" aria-hidden="true"></span>
-            <span class="mb-label">乗換</span>
-        </a>
-        <a class="mb-item" href="../operation/">
-            <span class="mb-icon icon-train" aria-hidden="true"></span>
-            <span class="mb-label">路線</span>
-        </a>
-        <button class="mb-item mb-menu" id="mb-menu-btn" aria-expanded="false" aria-controls="bottom-sheet">
-            <span class="mb-icon icon-menu" aria-hidden="true"></span>
-            <span class="mb-label">メニュー</span>
-        </button>
-    </nav>
-
-    <!-- Bottom sheet that appears when mobile menu clicked -->
-    <div class="sheet-backdrop" id="sheet-backdrop" aria-hidden="true"></div>
-    <div class="bottom-sheet" id="bottom-sheet" role="dialog" aria-hidden="true">
-        <div class="bottom-sheet-content">
-            <a class="sheet-item" href="../about/">REWISについて</a>
-            <a class="sheet-item" href="../editor.html">事業者向けページ</a>
-            <a class="sheet-item" href="../information/">お知らせ</a>
-            <a class="sheet-item" href="https://k-triar.github.io/">Kトライア瑠璃公式サイト</a>
-            <button type="button" class="sheet-item sheet-item--install" id="sheet-install" hidden>ホーム画面に追加</button>
-            <button class="sheet-close" id="sheet-close">閉じる</button>
-        </div>
-    </div>
-
-    <footer class="page-footer">
-        <div class="page-footer__content">
-            <p>© 2025- REWIS by K-Triar Luli Transport</p>
-            <a class="page-footer__home" href="https://k-triar.github.io/"><img src="../assets/icons/kt_luli_logo.svg" alt="Kトライア瑠璃公式サイト" class="page-footer__logo"></a>
-        </div>
-    </footer>
-
-    <!-- Help modal -->
-    <div class="modal-overlay" id="help-modal" style="display: none;">
-        <div class="modal">
-            <h3>使い方</h3>
-            <p>このアプリでは、出発駅と到着駅を入力して「GO!」を押すと、候補の経路が表示されます。経由駅は「＋ 経由」で追加できます。フィルターで列車種別やKT線のみ表示する設定が可能です。</p>
-            <ul>
-                <li>出発駅・到着駅: 駅名を入力すると候補が表示されます。</li>
-                <li>経由駅: 「＋ 経由」で追加。不要になったら右端のボタンで削除。</li>
-                <li>入れ替え: ⇅ ボタンで発着を入れ替えられます。</li>
-                <li>検索: 「GO!」を押して経路を表示します。</li>
-            </ul>
-            <div class="modal-actions">
-                <button id="close-help" class="btn btn-outline-pill">閉じる</button>
-            </div>
-        </div>
-    </div>
-
-    <script src="../assets/js/rewis_public_config.js"></script>
-    <script type="module" src="../src/pages/transfer.js"></script>
+        <footer>© 2025- REWIS by K-Triar Luli Transport</footer>
+    </main>
     <script>
-        if ('serviceWorker' in navigator) {
-            navigator.serviceWorker.register('/rewis/service-worker.js', { scope: '/rewis/' })
-                .then((registration) => {
-                    console.log('Service Worker 登録成功:', registration);
-                })
-                .catch((error) => {
-                    console.error('Service Worker 登録失敗:', error);
-                });
-        }
+        (function () {
+            var ORIGIN = 'https://rewis.kt.56dri.ch';
+            var DELAY = 5;
+
+            // 旧 URL のパスを新 URL へ。/rewis を外し、無くしたページは近いページへ寄せる
+            var path = location.pathname.replace(/^\/rewis(?=\/|$)/, '') || '/';
+            path = path
+                .replace(/^\/editor-(?:v1|graph)(?:\/.*)?$/, '/editor/')
+                .replace(/^\/index\.html$/, '/')
+                .replace(/^\/(about|information|operation|transfer|editor)\.html$/, '/$1/');
+            var target = ORIGIN + path + location.search + location.hash;
+
+            var link = document.getElementById('target');
+            link.href = target;
+            link.textContent = target;
+
+            // 旧 PWA の Service Worker とキャッシュを片付ける（組織サイトのものは触らない）
+            if ('serviceWorker' in navigator) {
+                navigator.serviceWorker.getRegistrations().then(function (regs) {
+                    regs.forEach(function (reg) {
+                        if (new URL(reg.scope).pathname.indexOf('/rewis/') === 0) reg.unregister();
+                    });
+                }).catch(function () {});
+            }
+            if (window.caches) {
+                caches.keys().then(function (keys) {
+                    keys.forEach(function (key) {
+                        if (key.indexOf('rewis') === 0) caches.delete(key);
+                    });
+                }).catch(function () {});
+            }
+
+            var status = document.getElementById('status');
+            var left = DELAY;
+            var timer = setInterval(function () {
+                left -= 1;
+                if (left <= 0) {
+                    clearInterval(timer);
+                    location.replace(target);
+                    return;
+                }
+                status.textContent = left + ' 秒後に新しいアドレスの同じページへ移動します。';
+            }, 1000);
+
+            document.getElementById('go').addEventListener('click', function () {
+                clearInterval(timer);
+                location.replace(target);
+            });
+            document.getElementById('stay').addEventListener('click', function () {
+                clearInterval(timer);
+                status.textContent = '自動の移動を止めました。上のアドレスから移動できます。';
+                this.hidden = true;
+            });
+        })();
     </script>
 </body>
 </html>

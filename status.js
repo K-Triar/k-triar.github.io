@@ -4,7 +4,7 @@
    書き換えるたびに #status へ "statusupdate" を送り、main.js が固定ヘッダーのサマリを作り直す。 */
 
 const API = "https://rewis-editor-api.56drich.workers.dev";
-const MODEL_URL = "https://k-triar.github.io/rewis/src/shared/model.js";
+const MODEL_URL = "https://rewis.kt.56dri.ch/src/shared/model.js";
 const REFRESH_INTERVAL = 60 * 1000; // 公開 API のキャッシュは 30 秒。それより短く取りに行かない
 
 const STATES = ["normal", "warning", "suspend", "unknown"];

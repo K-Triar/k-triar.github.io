@@ -3,27 +3,113 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>路線データ編集システム - REWIS</title>
-    <meta name="description" content="REWISの路線データを表形式で編集するための、鉄道事業者向けエディタです。">
-    <link rel="canonical" href="https://k-triar.github.io/rewis/editor/">
-    <meta property="og:title" content="路線データ編集システム - REWIS">
-    <meta property="og:description" content="REWISの路線データを表形式で編集するための、鉄道事業者向けエディタです。">
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://k-triar.github.io/rewis/editor/">
-    <meta property="og:site_name" content="REWIS">
-    <meta property="og:image" content="https://k-triar.github.io/rewis/assets/img/kt_luli_logo_512.png">
-    <meta name="twitter:card" content="summary">
-    <meta name="theme-color" content="#003366">
+    <title>REWIS は移転しました</title>
+    <meta name="description" content="REWIS（Kトライア全世界鉄道情報システム）は https://rewis.kt.56dri.ch に移転しました。">
     <meta name="robots" content="noindex">
-    <meta http-equiv="refresh" content="0; url=editor/">
-    <script>
-        (function () {
-            var target = location.pathname.replace(/editor\.html$/, 'editor/') + location.search + location.hash;
-            location.replace(target);
-        })();
-    </script>
+    <link rel="canonical" href="https://rewis.kt.56dri.ch/">
+    <link rel="icon" href="https://rewis.kt.56dri.ch/favicon.ico">
+    <meta name="theme-color" content="#003366">
+    <noscript><meta http-equiv="refresh" content="5; url=https://rewis.kt.56dri.ch/"></noscript>
+    <style>
+        :root { color-scheme: light dark; --accent: #005aa3; --muted: #57606a; --line: #d0d7de; --bg: #ffffff; --fg: #1f2328; --note: #f6f8fa; }
+        @media (prefers-color-scheme: dark) { :root { --accent: #6cb6ff; --muted: #9198a1; --line: #3d444d; --bg: #0d1117; --fg: #e6edf3; --note: #151b23; } }
+        * { box-sizing: border-box; }
+        body { margin: 0; background: var(--bg); color: var(--fg); font-family: system-ui, -apple-system, "Hiragino Sans", "Noto Sans JP", sans-serif; line-height: 1.7; }
+        main { max-width: 40rem; margin: 0 auto; padding: 3rem 1.25rem 4rem; }
+        h1 { font-size: 1.6rem; line-height: 1.4; margin: 0 0 1rem; }
+        .newUrl { display: block; margin: 1.25rem 0; padding: 1rem 1.25rem; border: 2px solid var(--accent); border-radius: 8px; font-size: 1.2rem; font-weight: 700; color: var(--accent); text-decoration: none; word-break: break-all; }
+        .newUrl:hover, .newUrl:focus-visible { background: var(--note); }
+        .status { color: var(--muted); }
+        .actions { display: flex; flex-wrap: wrap; gap: .75rem; margin: 1rem 0 2rem; }
+        button { font: inherit; padding: .5rem 1rem; border-radius: 6px; border: 1px solid var(--line); background: var(--note); color: var(--fg); cursor: pointer; }
+        button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+        @media (prefers-color-scheme: dark) { button.primary { color: #0d1117; } }
+        h2 { font-size: 1.1rem; margin: 2rem 0 .5rem; padding-top: 1.5rem; border-top: 1px solid var(--line); }
+        ul { padding-left: 1.25rem; }
+        footer { margin-top: 3rem; color: var(--muted); font-size: .875rem; }
+    </style>
 </head>
 <body>
-    <p>ページを移動しました。<a href="editor/">こちらをクリック</a>してください。</p>
+    <main>
+        <h1>REWIS は新しいアドレスに移転しました</h1>
+        <p>REWIS（Kトライア全世界鉄道情報システム）は、次のアドレスでご利用いただけます。</p>
+        <a class="newUrl" id="target" href="https://rewis.kt.56dri.ch/">https://rewis.kt.56dri.ch/</a>
+        <p class="status" id="status" aria-live="polite">5 秒後に新しいアドレスの同じページへ移動します。</p>
+        <div class="actions">
+            <button type="button" class="primary" id="go">今すぐ移動する</button>
+            <button type="button" id="stay">ここにとどまる</button>
+        </div>
+
+        <h2>ブックマークを更新してください</h2>
+        <p>このアドレス（k-triar.github.io/rewis）は、しばらくのあいだ新しいアドレスへ転送しますが、いずれ転送をやめます。ブックマークやリンクは、新しいアドレスに付け替えてください。</p>
+
+        <h2>アプリとして追加している方へ</h2>
+        <ul>
+            <li>ホーム画面やデスクトップに追加した REWIS は、旧アドレスのものです。いったん削除し、新しいアドレスを開いてから、もう一度追加してください。</li>
+            <li>この端末に残っていたログインの状態や表示の設定は、新しいアドレスへ引き継げません。</li>
+            <li>駅・路線・運行情報などのデータはサーバーに保存されているので、移転で消えることはありません。</li>
+        </ul>
+
+        <h2>事業者の方へ</h2>
+        <p>エディタは新しいアドレスの<a href="https://rewis.kt.56dri.ch/editor/">事業者向けページ</a>から、今のアカウントでそのままログインできます。</p>
+
+        <footer>© 2025- REWIS by K-Triar Luli Transport</footer>
+    </main>
+    <script>
+        (function () {
+            var ORIGIN = 'https://rewis.kt.56dri.ch';
+            var DELAY = 5;
+
+            // 旧 URL のパスを新 URL へ。/rewis を外し、無くしたページは近いページへ寄せる
+            var path = location.pathname.replace(/^\/rewis(?=\/|$)/, '') || '/';
+            path = path
+                .replace(/^\/editor-(?:v1|graph)(?:\/.*)?$/, '/editor/')
+                .replace(/^\/index\.html$/, '/')
+                .replace(/^\/(about|information|operation|transfer|editor)\.html$/, '/$1/');
+            var target = ORIGIN + path + location.search + location.hash;
+
+            var link = document.getElementById('target');
+            link.href = target;
+            link.textContent = target;
+
+            // 旧 PWA の Service Worker とキャッシュを片付ける（組織サイトのものは触らない）
+            if ('serviceWorker' in navigator) {
+                navigator.serviceWorker.getRegistrations().then(function (regs) {
+                    regs.forEach(function (reg) {
+                        if (new URL(reg.scope).pathname.indexOf('/rewis/') === 0) reg.unregister();
+                    });
+                }).catch(function () {});
+            }
+            if (window.caches) {
+                caches.keys().then(function (keys) {
+                    keys.forEach(function (key) {
+                        if (key.indexOf('rewis') === 0) caches.delete(key);
+                    });
+                }).catch(function () {});
+            }
+
+            var status = document.getElementById('status');
+            var left = DELAY;
+            var timer = setInterval(function () {
+                left -= 1;
+                if (left <= 0) {
+                    clearInterval(timer);
+                    location.replace(target);
+                    return;
+                }
+                status.textContent = left + ' 秒後に新しいアドレスの同じページへ移動します。';
+            }, 1000);
+
+            document.getElementById('go').addEventListener('click', function () {
+                clearInterval(timer);
+                location.replace(target);
+            });
+            document.getElementById('stay').addEventListener('click', function () {
+                clearInterval(timer);
+                status.textContent = '自動の移動を止めました。上のアドレスから移動できます。';
+                this.hidden = true;
+            });
+        })();
+    </script>
 </body>
 </html>
